@@ -9,7 +9,7 @@
 如果当前客户端不支持本地导入，请打开项目里的 index.html 给我预览。
 ```
 
-[下载完整 ZIP](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/archive/refs/tags/v1.0.0.zip) · [手动安装](#手动安装) · [动作与触发](#动作与触发) · [MITNC-1.1](LICENSE)
+[下载完整 ZIP](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/archive/refs/tags/v1.0.0.zip) · [手动安装](#手动安装) · [动作与触发](#动作与触发) · [致谢](#致谢) · [MITNC-1.1](LICENSE)
 
 蓝发、小短腿、黑皮鞋，还有一条藏不住的鲸尾。她用不锈钢盆吃白饭，偶尔也拿它当隔热盾。
 
@@ -109,6 +109,16 @@ pets/
 ```sh
 python3 tools/test_install.py
 ```
+
+## 致谢
+
+大肥鱼的这两个动作参考了流传的表情包，在此表示衷心感谢。
+
+| [单兵突入大气层](docs/references/reentry.gif) | [鞭炮炸盆](docs/references/firecracker.gif) |
+| :---: | :---: |
+| <img src="docs/references/reentry.gif" width="320" alt="原表情包：顶着不锈钢盆翻滚，盆前亮起金色弓形激波"> | <img src="docs/references/firecracker.gif" width="222" alt="原表情包：鞭炮炸飞钢盆，她仰头等了几秒，盆正好扣在头上"> |
+
+两张参考 GIF 的权利归原作者所有，本项目的 MITNC-1.1 许可不涵盖这两张动图。
 
 ## 许可
 
