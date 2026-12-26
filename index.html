@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>大肥鱼 · 桌宠放映室</title>
+  <link rel="stylesheet" href="player.css">
+  <script src="player.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>大肥鱼</h1>
+      <p>小短腿 · 黑皮鞋 · 大鲸尾</p>
+    </header>
+    <section>
+      <figure>
+        <button type="button" id="character" aria-label="播放或暂停动画">
+          <canvas width="192" height="208">大肥鱼的动作预览</canvas>
+        </button>
+        <figcaption><b id="caption" aria-live="polite">正在载入</b><span id="count"></span></figcaption>
+      </figure>
+      <nav aria-label="选择动作"></nav>
+    </section>
+    <div class="controls">
+      <div>
+        <button id="play" disabled>播放</button>
+        <button id="again" disabled>重播</button>
+        <button id="step" disabled>下一帧</button>
+        <button id="speed" disabled aria-label="切换播放速度">1×</button>
+      </div>
+      <label><input id="loop" type="checkbox" checked> 循环当前动作</label>
+    </div>
+    <footer id="note">点击大肥鱼可以暂停。取消循环后，动作结束会自动回到待机。桌面版的节奏和触发时机由客户端控制。</footer>
+    <noscript>需要启用 JavaScript 才能播放。也可以直接打开 previews 文件夹里的动图。</noscript>
+  </main>
+</body>
+</html>
