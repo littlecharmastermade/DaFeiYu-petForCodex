@@ -112,11 +112,12 @@ python3 tools/test_install.py
 
 ## 致谢
 
-大肥鱼的这两个动作参考了流传的表情包，在此表示衷心感谢。
+「[单兵突入大气层](docs/references/reentry.gif)」和「[鞭炮炸盆](docs/references/firecracker.gif)」参考了流传的表情包，在此表示衷心感谢。
 
-| [单兵突入大气层](docs/references/reentry.gif) | [鞭炮炸盆](docs/references/firecracker.gif) |
-| :---: | :---: |
-| <img src="docs/references/reentry.gif" width="320" alt="原表情包：顶着不锈钢盆翻滚，盆前亮起金色弓形激波"> | <img src="docs/references/firecracker.gif" width="222" alt="原表情包：鞭炮炸飞钢盆，她仰头等了几秒，盆正好扣在头上"> |
+<p align="center">
+  <img src="docs/references/reentry.gif" width="240" alt="原表情包：顶着不锈钢盆翻滚，盆前亮起金色弓形激波">
+  <img src="docs/references/firecracker.gif" width="166" alt="原表情包：鞭炮炸飞钢盆，她仰头等了几秒，盆正好扣在头上">
+</p>
 
 两张参考 GIF 的权利归原作者所有，本项目的 MITNC-1.1 许可不涵盖这两张动图。
 
@@ -125,3 +126,5 @@ python3 tools/test_install.py
 本项目采用 **MIT + No Capture License（MITNC-1.1）**，属于源码可用许可。复制、修改或分发前请阅读并保留 [LICENSE](LICENSE) 中的版权与许可声明。适用范围和排除条件以完整许可文本为准。
 
 [上游 v1.1 许可文本](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE) · Copyright © 2026 littlecharmastermade
+
+非常感谢DeepSeek 和可爱的蓝色大肥鱼！🐳
