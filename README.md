@@ -121,10 +121,10 @@ python3 tools/test_install.py
 
 两张参考 GIF 的权利归原作者所有，本项目的 MITNC-1.1 许可不涵盖这两张动图。
 
+非常感谢DeepSeek 和可爱的蓝色大肥鱼！🐳
+
 ## 许可
 
 本项目采用 **MIT + No Capture License（MITNC-1.1）**，属于源码可用许可。复制、修改或分发前请阅读并保留 [LICENSE](LICENSE) 中的版权与许可声明。适用范围和排除条件以完整许可文本为准。
 
 [上游 v1.1 许可文本](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE) · Copyright © 2026 littlecharmastermade
-
-非常感谢DeepSeek 和可爱的蓝色大肥鱼！🐳
