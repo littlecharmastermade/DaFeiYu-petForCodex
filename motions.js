@@ -2,7 +2,7 @@
 const motions = {
   "files": ["spritesheet.png","assets/helmet.png","assets/landing.png","assets/falling.png","assets/extras.png","assets/blink.png","assets/companion.webp","assets/closeup.webp","assets/supper.webp"],
   "scales": [1,1,1,1,1,1,2,2,2],
-  "hd": {"0":[7,0],"3":[7,4],"4":[7,3],"7":[8,2],"8":[7,2],"9":[7,5],"10":[7,6]},
+  "hd": {"0":[7,0,6],"3":[7,4,4],"4":[7,3,5],"7":[8,2,6],"8":[7,2,6],"9":[7,5,8],"10":[7,6,8]},
   "groups": [{"title":"开饭啦","items":["drum","refill","gulp","tummy"]},{"title":"去海边","items":["sneeze","crab","surf","pearl"]},{"title":"陪陪我","items":["pat","share","hide","night"]}],
   "freeTime": ["rice","review","spin","greeting","crab","gulp","surf","sneeze","drum","pearl"],
   "order": ["drum","refill","gulp","tummy","sneeze","pearl","crab","surf","idle","rice","atmosphere","firecracker","spin","greeting","left","right","review","look","spill","button","pat","share","hide","night"],

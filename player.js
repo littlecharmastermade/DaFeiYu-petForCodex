@@ -17,7 +17,8 @@ const images = files.map(file => {
 
 function draw(canvas, [source, r, c], large = false) {
   // Companion mode uses the same native drawings before reduction to pet size.
-  if (large && source === 0 && hd[r]) [source, r] = hd[r];
+  // The neutral pose at [0, 0, 6] only exists on the original atlas.
+  if (large && source === 0 && hd[r] && c < hd[r][2]) [source, r] = hd[r];
   const factor = scales[source];
   const w = 192 * factor, h = 208 * factor;
   const ctx = canvas.getContext("2d");

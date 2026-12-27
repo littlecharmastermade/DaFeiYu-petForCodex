@@ -30,6 +30,27 @@ async function checkViewer(page, single) {
     return page.locator("#character canvas").screenshot();
   }
   assert.ok(!(await firstPose("gulp")).equals(await firstPose("rice")));
+  if (single) {
+    // Embedded files are same-origin. Check rendered alpha, not just the frame counter.
+    const bad = await page.evaluate(() => {
+      const canvas = document.createElement("canvas");
+      canvas.width = 192;
+      canvas.height = 208;
+      const context = canvas.getContext("2d", {willReadFrequently:true});
+      const errors = [];
+      for (const name of motions.order) {
+        clips[name].frames.forEach((pose, index) => {
+          draw(canvas, pose, true);
+          const data = context.getImageData(0, 0, 192, 208).data;
+          let filled = 0;
+          for (let i = 3; i < data.length; i += 4) filled += Number(data[i] > 127);
+          if (filled < 800 || filled > 38000) errors.push([name, index, filled]);
+        });
+      }
+      return errors;
+    });
+    assert.deepEqual(bad, []);
+  }
   const report = await page.evaluate(() => {
     const el = id => document.getElementById(id);
     const data = {};
