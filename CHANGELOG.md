@@ -1,10 +1,18 @@
 # 大肥鱼 · 版本记录
 
+## 1.2 预览版
+
+- 桌宠重绘 27 帧。抱着圆底钢盆吃白饭，鼓着腮帮笑。跳起来转一圈，尾巴绕过裙摆，落地眨眼。向左和向右跑各有八帧。
+- 打盹偷瞄、抓尾巴、无声气泡「哦鲸鲸……」、鞭炮炸盆、单兵突入大气层、中立姿势和十六向视线保留 1.1 的原始像素。
+- 新增四个播放器彩蛋。摸摸头、接住她递来的鲸鱼饭团、在钢盆里找尾巴、叫醒抱着小鲸鱼睡着的她。在海边点按或移动指针可以引导视线。
+- 「放映室」提供 16 个单独动作。八个新绘动作各有一份 [384 × 416 透明 GIF](README.md#独立-gif)。[打包脚本](tools/build_player.py) 可以生成包含全部动图的离线 HTML。
+- 1.2 的 `spritesheet.png` SHA-256 为 `9f77b0af86f5cec7ce55e2b71214876dafe8c428e6b2b54e2f3a52f6d98593cc`。
+
 ## 1.1
 
 [下载 1.1 完整包](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/archive/refs/tags/v1.1.zip) · [下载 1.0 完整包](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/archive/refs/tags/v1.0.zip)
 
-`v1.1.0` 保留原始发布时的文件。`v1.1` 补充 GPT 龙娘的配图与致谢，更新下载说明，桌宠和播放器内容不变。
+[v1.1.0](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/archive/refs/tags/v1.1.0.zip) 保留原始发布时的文件。`v1.1` 补充 GPT 龙娘的配图与致谢，更新下载说明，桌宠和播放器内容不变。
 
 - 待机时打个盹，歪歪头，再睁一只眼偷瞄。检查成果时，她发现有东西挠脸，转头一看，原来是自己的尾巴。
 - 两组动作各六帧。其余七种标准动作、十六向视线和中立姿势沿用 1.0。播放器里的炸盆、突入大气层也保留了原来的过渡帧。
