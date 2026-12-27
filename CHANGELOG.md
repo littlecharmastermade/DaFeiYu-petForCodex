@@ -1,6 +1,10 @@
 # 大肥鱼 · 版本记录
 
-## 1.3 预览版
+## 1.3.0 · 2026-12-27
+
+[GitHub Release](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/releases/tag/v1.3.0) · [完整包](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/releases/download/v1.3.0/DaFeiYu-petForCodex-1.3.0.zip) · [透明 GIF](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/releases/download/v1.3.0/DaFeiYu-1.3.0-GIFs.zip) · [Mac 小窗](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/releases/download/v1.3.0/DaFeiYu-1.3.0-macOS-arm64.zip) · [单文件播放器](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/releases/download/v1.3.0/DaFeiYu-1.3.0.html)
+
+本次正式发布包含 1.2 预览版的全部动作和互动。
 
 - 工作时捧起圆底不锈钢盆「鲸吞白饭」。1.2 图集另外 82 格保留原始像素，小勺吃饭保留在离线播放器和独立小窗中。
 - [开饭和海边](README.md#独立-gif) 共八段动作、48 张新画面。每段有一份 384 × 416 透明循环 GIF。

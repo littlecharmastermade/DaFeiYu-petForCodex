@@ -1,20 +1,27 @@
-# 大肥鱼 1.3 预览版 🐋
+# 大肥鱼 1.3.0 🐋
 
 **可以直接请自己的 AI 安装。** 把下面这段话发给能操作你电脑的 AI 即可。
 
 ```text
-请帮我安装「大肥鱼」1.3 桌宠。压缩包请先解压到新目录。
+请帮我安装「大肥鱼」1.3.0 桌宠。请把完整包解压到新目录。
+完整包 https://github.com/littlecharmastermade/DaFeiYu-petForCodex/releases/download/v1.3.0/DaFeiYu-petForCodex-1.3.0.zip
 如果只有单文件 HTML，请只打开它体验互动，说明安装桌宠还需要完整包。
 项目在 https://github.com/littlecharmastermade/DaFeiYu-petForCodex
-安装 1.3 预览版时使用我提供的 1.3 完整包，公开的 1.1 版本保留了旧动画。
 使用完整包时，先确认我的客户端支持本地 v2 桌宠，阅读 README 和 LICENSE，再检查并运行 tools/install.py。
 保留我已有的桌宠和配置。安装后核对文件，帮我找到选择「大肥鱼」的入口。
 如果当前客户端不支持本地导入，请打开项目里的 index.html 给我预览。
 ```
 
-**[海边陪伴](#海边陪伴)** · [独立 GIF](#独立-gif) · [Mac 小窗](#mac-透明小窗) · [公开版 1.1 下载](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/archive/refs/tags/v1.1.zip) · [版本记录](CHANGELOG.md) · [手动安装](#手动安装) · [动作与触发](#动作与触发) · [致谢](#致谢) · [素材来源](#references) · [MITNC-1.1](LICENSE)
+**[下载 1.3.0 完整包](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/releases/download/v1.3.0/DaFeiYu-petForCodex-1.3.0.zip)** · [发布页](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/releases/tag/v1.3.0) · **[海边陪伴](#海边陪伴)** · [独立 GIF](#独立-gif) · [Mac 小窗](#mac-透明小窗) · [旧版 1.1](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/archive/refs/tags/v1.1.zip) · [版本记录](CHANGELOG.md) · [手动安装](#手动安装) · [动作与触发](#动作与触发) · [致谢](#致谢) · [素材来源](#references) · [MITNC-1.1](LICENSE)
 
-这份 **1.3 预览版** 随本地完整包提供。解压后双击 `index.html` 就能玩。上面的公开版下载链接指向 1.1，保留了旧版动作。
+| 想怎么玩 | 下载与使用 |
+| --- | --- |
+| 安装 Codex 桌宠 | [完整包](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/releases/download/v1.3.0/DaFeiYu-petForCodex-1.3.0.zip) 解压后按[安装说明](#手动安装)操作。也可以直接打开里面的 `index.html` |
+| 只想先喂顿白饭 | [单文件离线播放器](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/releases/download/v1.3.0/DaFeiYu-1.3.0.html) 下载后用浏览器打开，选「开饭啦」→「连播」 |
+| 让她待在 Mac 桌面 | [Mac 小窗](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/releases/download/v1.3.0/DaFeiYu-1.3.0-macOS-arm64.zip) 适用于 Apple 芯片和 macOS 13 及以上系统，详见[使用说明](#mac-透明小窗) |
+| 保存这次的八段新动作 | [透明 GIF 压缩包](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/releases/download/v1.3.0/DaFeiYu-1.3.0-GIFs.zip)，每段一份，384 × 416 像素 |
+
+可用 [SHA-256 校验值](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/releases/download/v1.3.0/SHA256SUMS.txt) 核对下载。完整包和 Mac 小窗附带 [MITNC-1.1 许可](LICENSE)。
 
 白饭还没端来，大肥鱼已经把盆敲了两下。给她添一勺，她会把不锈钢盆举到整张脸都看不见。等她放下盆，两边腮帮子都鼓了起来。这个盆还能当隔热盾，有浪的时候就当小船。
 
@@ -57,7 +64,7 @@
 
 ## Mac 透明小窗
 
-如果拿到单独的 `大肥鱼-1.3-macOS.zip`，在 Mac 解压，双击其中的 `大肥鱼-1.3.app`。小窗会出现在屏幕右下角，菜单栏有一个餐具图标。此预览包在 Apple 芯片 Mac 上构建，系统最低版本为 macOS 13。它使用本地临时签名，未做 Apple 公证。若系统阻止打开，可以用下方源码构建，或直接使用离线 HTML。
+下载 `DaFeiYu-1.3.0-macOS-arm64.zip`，在 Mac 解压，双击其中的 `大肥鱼-1.3.app`。小窗会出现在屏幕右下角，菜单栏有一个餐具图标。此应用在 Apple 芯片 Mac 上构建，系统最低版本为 macOS 13。它使用本地临时签名，未做 Apple 公证。若系统阻止打开，可以用下方源码构建，或直接使用离线 HTML。
 
 - 右键选「**一直吃白饭**」可持续循环捧盆动作。点她一下或再次选这项就能停下。选「开饭四连」可看一次完整的敲盆、添饭、开吃和饭后反应。想看原来的小勺动作，选「喂一勺白饭」。
 - 点头发摸摸头，点右下方的尾巴让她回头抓。出现等你回应的姿势时，点她或从菜单选择相应动作。拖动时可以看到小短腿向左或向右跑，松开就恢复。鼠标在小窗内移动时，她会跟着看。
@@ -93,7 +100,7 @@
 打开「放映室」可以单独播放 **24 个动作**，用「新增」直接找这次的八段动画。可按「桌宠」和「彩蛋」筛选，分别有 10 组和 14 组。「四处看」依次展示 16 个方向。点大肥鱼暂停，用前后帧按钮、进度条或慢放检查细节。取消循环后，动作播完会回到待机。
 
 - **完整包**里的 `index.html` 会在新标签页打开 GIF，右键或长按即可保存。也可以直接复制 [previews](previews) 里的文件。
-- 另行提供的**单文件版** `大肥鱼-1.3.html` 已经内嵌所有动图。在「放映室」选好动作，点「保存 GIF」即可。页面和动图全程离线、无声。
+- 另行提供的**单文件版** `DaFeiYu-1.3.0.html` 已经内嵌所有动图。在「放映室」选好动作，点「保存 GIF」即可。页面和动图全程离线、无声。
 
 ## 1.1 保留动作
 
@@ -247,7 +254,7 @@ python3 tools/build_mac.py
 
 ### 项目制作的动画素材
 
-1.2 和 1.3 延续大肥鱼原有设定，按原来的立绘与动作图集绘制，没有新增外部参考。预览版素材链接使用包内相对路径，1.1 旧版素材链接保留公开网址。
+1.2 和 1.3 延续大肥鱼原有设定，按原来的立绘与动作图集绘制，没有新增外部参考。[1.3.0 版本快照](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/tree/v1.3.0) 收录下表中的素材，包内相对路径也可离线打开。1.1 旧版素材链接保留公开网址。
 
 | 1.3 分类 | 文件与预览 |
 | --- | --- |
