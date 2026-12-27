@@ -130,7 +130,46 @@ func renderFrame(_ view: CompanionView) -> CGImage {
     return ctx.makeImage()!
 }
 
+// Keep the exact alpha of each native cell. Use the original 1x neutral
+// pose for the three transition frames omitted by the 2x expression sheet.
+func packImages(root: URL, folder: URL) throws {
+    let book = try Catalog.read(at: folder)
+    let frames = folder.appendingPathComponent("frames", isDirectory: true)
+    try FileManager.default.createDirectory(at: frames, withIntermediateDirectories: true)
+    var requests: [Int: [String: CGRect]] = [:]
+    for pose in book.order.flatMap({ book.clips[$0]!.frames }) {
+        let hd = pose.sheet == 0 ? book.hd[String(pose.row)].flatMap { pose.column < $0[2] ? $0 : nil } : nil
+        let id = hd?[0] ?? pose.sheet
+        guard book.files.indices.contains(id) else { throw CompanionError.invalidClip }
+        let w = 192 * book.scales[id], h = 208 * book.scales[id]
+        let rect = CGRect(x: pose.column * w, y: (hd?[1] ?? pose.row) * h, width: w, height: h)
+        requests[id, default: [:]][pose.file] = rect
+    }
+    for (sheet, cells) in requests {
+        try autoreleasepool {
+            let path = root.appendingPathComponent(book.files[sheet])
+            guard let source = CGImageSourceCreateWithURL(path as CFURL, nil),
+                  let decoded = CGImageSourceCreateImageAtIndex(source, 0, nil) else {
+                throw CompanionError.missingImage(path.lastPathComponent)
+            }
+            let ctx = bitmap(decoded.width, decoded.height)
+            ctx.draw(decoded, in: CGRect(x: 0, y: 0, width: decoded.width, height: decoded.height))
+            guard let atlas = ctx.makeImage() else { throw CompanionError.invalidClip }
+            for (name, rect) in cells {
+                guard rect.maxX <= CGFloat(atlas.width), rect.maxY <= CGFloat(atlas.height),
+                      let crop = atlas.cropping(to: rect) else { throw CompanionError.invalidClip }
+                try png(crop, to: frames.appendingPathComponent(name))
+            }
+        }
+    }
+}
+
 func checkPlayer(_ arguments: [String]) throws {
+    if arguments.count == 3 && arguments[0] == "--pack" {
+        try packImages(root: URL(fileURLWithPath: arguments[1], isDirectory: true),
+                       folder: URL(fileURLWithPath: arguments[2], isDirectory: true))
+        return
+    }
     guard arguments.count >= 2 else { throw CompanionError.invalidClip }
     let folder = URL(fileURLWithPath: arguments[0], isDirectory: true)
     let icons = URL(fileURLWithPath: arguments[1], isDirectory: true)

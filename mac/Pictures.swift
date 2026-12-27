@@ -1,47 +1,35 @@
 import AppKit
 import ImageIO
 
-// Crop the original WebP/PNG atlas at draw time. No temporary frames on disk.
-// A small bounded cache keeps idle redraws off the image decoder.
+extension Pose {
+    var file: String { "\(sheet)-\(row)-\(column).png" }
+}
+
+// The packager extracts each used cell once. A six-frame loop should not
+// retain or repeatedly decompress a multi-megapixel sprite sheet.
 final class Pictures {
-    let book: Catalog
     private let base: URL
-    private let cache = NSCache<NSNumber, CGImage>()
+    private let cache = NSCache<NSString, CGImage>()
 
     init(_ catalog: Catalog, folder: URL) {
-        book = catalog
-        base = folder
-        cache.countLimit = 4
-        cache.totalCostLimit = 64 * 1024 * 1024
+        base = folder.appendingPathComponent("frames", isDirectory: true)
+        cache.countLimit = 24
+        cache.totalCostLimit = 14 * 1024 * 1024
     }
 
     func invalidate() { cache.removeAllObjects() }
 
-    private func sheet(_ id: Int) throws -> CGImage {
-        let key = NSNumber(value: id)
+    func crop(_ pose: Pose) throws -> CGImage {
+        let key = pose.file as NSString
         if let image = cache.object(forKey: key) { return image }
-        guard book.files.indices.contains(id) else { throw CompanionError.invalidClip }
-        let path = book.files[id]
-        let url = base.appendingPathComponent(path)
+        let url = base.appendingPathComponent(pose.file)
         guard let source = CGImageSourceCreateWithURL(url as CFURL, nil),
               let image = CGImageSourceCreateImageAtIndex(source, 0,
                 [kCGImageSourceShouldCacheImmediately: true] as CFDictionary) else {
-            throw CompanionError.missingImage(path)
+            throw CompanionError.missingImage(pose.file)
         }
         cache.setObject(image, forKey: key, cost: image.bytesPerRow * image.height)
         return image
-    }
-
-    func crop(_ pose: Pose) throws -> CGImage {
-        let hd = pose.sheet == 0 ? book.hd[String(pose.row)].flatMap { pose.column < $0[2] ? $0 : nil } : nil
-        let id = hd?[0] ?? pose.sheet
-        let row = hd?[1] ?? pose.row
-        let atlas = try sheet(id)
-        let w = 192 * book.scales[id], h = 208 * book.scales[id]
-        let rect = CGRect(x: pose.column * w, y: row * h, width: w, height: h)
-        guard rect.maxX <= CGFloat(atlas.width), rect.maxY <= CGFloat(atlas.height),
-              let result = atlas.cropping(to: rect) else { throw CompanionError.invalidClip }
-        return result
     }
 }
 

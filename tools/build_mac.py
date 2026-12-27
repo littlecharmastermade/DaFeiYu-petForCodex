@@ -42,10 +42,7 @@ def bundle(app: Path) -> Path:
     }
     (contents / "Info.plist").write_bytes(plistlib.dumps(info))
     data = catalog(ROOT)
-    for relative in data["files"] + ["LICENSE"]:
-        output = resources / relative
-        output.parent.mkdir(exist_ok=True)
-        shutil.copyfile(ROOT / relative, output)
+    shutil.copyfile(ROOT / "LICENSE", resources / "LICENSE")
     (resources / "motions.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     return resources
 
@@ -67,6 +64,7 @@ def build(check_only: bool = False) -> None:
         icons.mkdir()
         check = temp / "Check"
         run(*swift, "-D", "CHECK_PLAYER", *sources, "-o", check)
+        run(check, "--pack", ROOT, resources)
         run(check, resources, icons)
         if check_only:
             return
