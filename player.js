@@ -1,38 +1,6 @@
 "use strict";
 
-// Each frame is [image, row, column, ms]. Images 6 and 7 use double-size cells.
-const files = ["spritesheet.png", "assets/helmet.png", "assets/landing.png", "assets/falling.png", "assets/extras.png", "assets/blink.png", "assets/companion.webp", "assets/closeup.webp"];
-const row = (index, delays, source = 0) => delays.map((ms, col) => [source, index, col, ms]);
-const still = (source, ms) => [source, 0, source === 0 ? 6 : 0, ms];
-const reentry = row(6, [200, 160, 160, 160, 160, 160]);
-const stride = [110, 90, 90, 90, 120, 90, 90, 90];
-const actions = {
-  idle: ["打盹偷瞄", "歪着头，睁一只眼偷瞄", row(0, [580, 180, 240, 360, 320, 460])],
-  rice: ["吃白饭", "一大口，脸颊就鼓起来了", row(7, [260, 150, 130, 340, 350, 210])],
-  atmosphere: ["单兵突入大气层", "戴好钢盆，翻滚两圈", [
-    still(0, 400), still(1, 200), ...reentry, ...reentry, still(2, 200), still(0, 400)
-  ]],
-  firecracker: ["鞭炮炸盆", "等一等，盆呢？", [
-    [0, 5, 0, 720], [0, 5, 1, 1080], [0, 5, 2, 1440], [0, 5, 3, 270],
-    still(5, 270), [0, 5, 4, 860], [0, 5, 5, 840], still(5, 180),
-    still(0, 550), still(3, 180), [0, 5, 6, 180], [0, 5, 7, 630]
-  ]],
-  spin: ["转圈圈甩尾巴", "尾巴绕一圈，落地眨个眼", row(4, [210, 120, 150, 120, 430])],
-  greeting: ["哦鲸鲸……", "挥挥手，冒个泡", row(3, [200, 200, 360, 480])],
-  left: ["向左跑", "小短腿往左冲", row(2, stride)],
-  right: ["向右跑", "小短腿往右冲", row(1, stride)],
-  review: ["抓到自己的尾巴", "是谁在挠我的脸？", row(8, [320, 220, 300, 190, 460, 420])],
-  look: ["四处看", "顺时针看遍 16 个方向", [...row(9, Array(8).fill(150)), ...row(10, Array(8).fill(150))]],
-  spill: ["白饭戴头上", "饭呢？怎么少了一盆", row(0, [450, 230, 230, 460, 430, 500], 4)],
-  button: ["别按红钮", "戴好钢盆，准备拍下", row(1, [410, 310, 320, 170, 500, 500], 4)],
-  pat: ["摸摸头", "再摸一下，好不好？", row(0, [260, 190, 350, 350, 370, 420], 6)],
-  share: ["分你一口", "这只小鲸鱼是给你的", row(1, [360, 270, 410, 590, 540, 530], 6)],
-  hide: ["盆里躲猫猫", "猜猜她藏在哪儿？", row(2, [400, 290, 290, 790, 430, 650], 6)],
-  night: ["抱鲸晚安", "抱紧小鲸鱼，打个哈欠", row(3, [620, 520, 490, 850, 980, 600], 6)]
-};
-const posters = {idle: 4, rice: 3, atmosphere: 2, firecracker: 3, spin: 4, greeting: 2,
-  left: 4, right: 0, review: 4, look: 2, spill: 4, button: 4, pat: 2, share: 4, hide: 4, night: 4};
-const closeups = new Map([[0,0], [7,1], [8,2], [4,3], [3,4], [9,5], [10,6]]);
+const { files, scales, clips, hd, groups, freeTime } = motions;
 const downloads = {}; // The single-file build embeds GIFs here.
 // For a file:// folder some browsers navigate instead of honoring download.
 // Open the original in a new tab. The standalone build has embedded downloads.
@@ -49,11 +17,8 @@ const images = files.map(file => {
 
 function draw(canvas, [source, r, c], large = false) {
   // Companion mode uses the same native drawings before reduction to pet size.
-  if (large && source === 0 && closeups.has(r)) {
-    source = 7;
-    r = closeups.get(r);
-  }
-  const factor = source >= 6 ? 2 : 1;
+  if (large && source === 0 && hd[r]) [source, r] = hd[r];
+  const factor = scales[source];
   const w = 192 * factor, h = 208 * factor;
   const ctx = canvas.getContext("2d");
   ctx.imageSmoothingQuality = "high";
@@ -71,15 +36,18 @@ let returningGift = false;
 let timer;
 let idleRounds = 0;
 let lastSpontaneous = "";
-const freeTime = ["rice", "review", "spin", "greeting"];
-const frames = () => actions[key][2];
+let groupIndex = 0;
+let reel = null;
+const frames = () => clips[key].frames;
 const companionActive = () => !motion.matches || $("#auto").checked;
-const bonus = name => [4, 6].includes(actions[name][2][0][0]);
-const expectations = {share: "接过饭团", hide: "戳戳尾巴", night: "轻轻叫醒她"};
+const expectations = {
+  share: [3, "接过饭团"], hide: [3, "戳戳尾巴"], night: [3, "轻轻叫醒她"],
+  drum: [5, "给她添饭"], refill: [5, "开吃！"], pearl: [3, "收下珍珠"], crab: [3, "一起比耶"]
+};
 
 function expecting() {
-  if (cinema || !playing || returningGift) return false;
-  return (frame === 3 && key in expectations) || (key === "night" && frame === 4);
+  if (cinema || !playing || reel || returningGift) return false;
+  return (frame === expectations[key]?.[0]) || (key === "night" && frame === 4);
 }
 
 function setPlayIcon(button, suffix) {
@@ -91,26 +59,39 @@ function setPlayIcon(button, suffix) {
 
 function updateHint() {
   const waiting = expecting();
-  let hint = actions[key][1];
+  let hint = clips[key].note;
   if (key === "idle") hint = "点点头发，或者戳戳尾巴";
   if (key === "share" && returningGift) hint = "那就先替你保管啦";
   if (key === "share" && frame >= 4) hint = "你也有小鲸鱼啦！";
   if (key === "hide" && frame >= 4) hint = "被你发现了！";
   if (key === "night" && frame === 5) hint = "嗯？已经早上了吗？";
+  if (key === "crab" && frame >= 4) hint = "一、二、三，蟹蟹！";
+  if (key === "pearl" && frame === 4) hint = "最亮的这一颗，送给你";
+  if (key === "gulp" && frame === 2) hint = "人呢？";
+  if (key === "tummy" && frame === 3) hint = "嗝。";
+  if (key === "tummy" && frame === 5) hint = "下次还吃白饭！";
+  if (key === "refill" && frame === 5) hint = "嗯，一小勺。";
   if (!playing) hint = "已暂停，点她就能继续";
   $("#hint").hidden = waiting;
   if ($("#hint").textContent !== hint) $("#hint").textContent = hint;
   const button = $("#respond");
   if (!waiting && document.activeElement === button) actor.focus({preventScroll:true});
   button.hidden = !waiting;
-  if (waiting && button.textContent !== expectations[key]) button.textContent = expectations[key];
-  actor.setAttribute("aria-label", waiting ? expectations[key] : playing ? "摸摸头" : "继续陪伴");
+  if (waiting && button.textContent !== expectations[key][1]) button.textContent = expectations[key][1];
+  actor.setAttribute("aria-label", !playing ? "继续陪伴" : reel ? "下一段" : waiting ? expectations[key][1] : "摸摸头");
 }
 
 function paint() {
-  $("#caption").textContent = gaze === null ? actions[key][0] : "四处看";
-  const pose = gaze === null ? frames()[frame] : actions.look[2][gaze];
-  draw(actor.querySelector("canvas"), pose, !cinema);
+  const reelButton = $("#previewSet");
+  if (reelButton.getAttribute("aria-pressed") !== String(Boolean(reel))) {
+    reelButton.textContent = reel ? "结束连播" : "连播";
+    reelButton.setAttribute("aria-pressed", String(Boolean(reel)));
+  }
+  $("#source").textContent = cinema ? (clips[key].pet ? "桌宠" : "彩蛋")
+    : reel ? reel.index + 1 + " / " + reel.items.length : "";
+  $("#caption").textContent = gaze === null ? clips[key].title : "四处看";
+  const pose = gaze === null ? frames()[frame] : clips.look.frames[gaze];
+  draw(actor.querySelector("canvas"), pose, true);
   $("#punchline").hidden = key !== "button" || frame < 3 || frame > 4;
   stage.toggleAttribute("data-paused", !playing);
   if (cinema) {
@@ -141,7 +122,7 @@ function schedule() {
     }, ms / speed);
     return;
   }
-  if (key === "night" && frame === 4 && motion.matches) return;
+  if (!reel && key === "night" && frame === 4 && motion.matches) return;
   let hold = ms;
   if (gaze !== null) hold = 1500;
   else if (key === "idle" && frame === 0) hold = 1900 + Math.random() * 1800;
@@ -152,7 +133,10 @@ function schedule() {
 }
 
 function advanceFriend() {
-  if (gaze !== null) {
+  if (reel) {
+    if (frame === frames().length - 1) return nextPart();
+    frame++;
+  } else if (gaze !== null) {
     gaze = null;
     frame = 0;
   } else if (key === "night" && frame === 4) {
@@ -175,21 +159,35 @@ function advanceFriend() {
   schedule();
 }
 
+// A reel plays the original clips once, without holding for each response.
+// Directly choosing a card always cancels the reel, including queued clips.
+function startReel(items) {
+  choose(items[0], true, {items, index: 0});
+}
+
+function nextPart() {
+  const index = reel.index + 1;
+  if (index === reel.items.length) return choose("idle", companionActive());
+  choose(reel.items[index], true, {items: reel.items, index});
+}
+
 function respond() {
   if (!expecting()) return;
+  if (key === "drum") return startReel(["refill", "gulp", "tummy"]);
+  if (key === "refill") return startReel(["gulp", "tummy"]);
   frame = key === "night" ? 5 : 4;
   schedule();
 }
 
-function choose(name, start = true) {
+function choose(name, start = true, sequence = null) {
+  reel = sequence;
   if (name !== "idle" || key !== "idle") idleRounds = 0;
   key = name;
   frame = 0;
   gaze = null;
   returningGift = false;
   playing = start;
-  const title = actions[name][0];
-  $("#source").textContent = cinema ? (bonus(name) ? "彩蛋" : "桌宠") : "";
+  const title = clips[name].title;
   stage.dataset.scene = name;
   $("#scrub").max = frames().length;
   if (cinema) {
@@ -214,6 +212,13 @@ function changeMode(toCinema) {
     ? "点她可以暂停。关闭循环后，动作播完会回到待机。" + (openFile ? "打开 GIF 后右键或长按保存。" : "")
     : "移动鼠标或点一下海边，她会跟着看。去放映室可以保存动图。";
   choose(cinema ? key : "idle", cinema ? !motion.matches : companionActive());
+  if (cinema) {
+    filterLibrary("all");
+    const selected = $("nav [aria-pressed=true]");
+    const list = $("nav");
+    const overflow = selected.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom;
+    if (overflow > 0) list.scrollTop = Math.ceil(overflow) + 2;
+  }
 }
 
 // Clockwise sectors start directly above her eyes. A small dead zone prevents jitter.
@@ -251,9 +256,10 @@ function togglePlay() {
 
 function tap(event) {
   if (cinema || !playing) return togglePlay();
+  if (reel) return nextPart();
   if (expecting()) return respond();
-  if (key in expectations && frame < 3 && !returningGift) {
-    frame = 3;
+  if (key in expectations && frame < expectations[key][0] && !returningGift) {
+    frame = expectations[key][0];
     return schedule();
   }
   const rect = actor.getBoundingClientRect();
@@ -270,17 +276,17 @@ function step(index) {
 }
 
 function makeButton(name, card) {
-  const [title, detail, poses] = actions[name];
+  const {title, note, poster, frames: poses, pet} = clips[name];
   const button = document.createElement("button");
   button.dataset.act = name;
-  button.title = detail;
+  button.title = note;
   const canvas = document.createElement("canvas");
   canvas.width = card ? 288 : 96;
   canvas.height = card ? 312 : 104;
   canvas.setAttribute("aria-hidden", "true");
-  draw(canvas, poses[posters[name]], card);
+  draw(canvas, poses[poster], true);
   button.append(canvas, title);
-  if (!card && bonus(name)) {
+  if (!card && !pet) {
     const tag = document.createElement("span");
     tag.className = "badge";
     tag.textContent = "彩蛋";
@@ -289,9 +295,54 @@ function makeButton(name, card) {
   return button;
 }
 
+function showGroup(index) {
+  const changed = groupIndex !== index;
+  groupIndex = index;
+  document.querySelectorAll("[data-group]").forEach(button =>
+    button.setAttribute("aria-pressed", String(Number(button.dataset.group) === index)));
+  document.querySelectorAll("#cards button").forEach(card =>
+    card.hidden = !groups[index].items.includes(card.dataset.act));
+  if (changed && reel) choose("idle", companionActive());
+}
+
+function filterLibrary(filter) {
+  document.querySelectorAll("[data-filter]").forEach(button =>
+    button.setAttribute("aria-pressed", String(button.dataset.filter === filter)));
+  let total = 0;
+  for (const button of document.querySelectorAll("nav [data-act]")) {
+    const name = button.dataset.act;
+    const matches = {all: true, pet: clips[name].pet, extra: !clips[name].pet,
+      recent: groups[0].items.includes(name) || groups[1].items.includes(name)};
+    button.hidden = !matches[filter];
+    if (!button.hidden) total++;
+  }
+  $("#total").textContent = total;
+  $("nav").scrollTop = 0;
+}
+
+function revealStage() {
+  const area = stage.getBoundingClientRect();
+  if (area.top < 0 || area.bottom > innerHeight) stage.scrollIntoView({block: "nearest"});
+}
+
 function start() {
-  for (const name of ["pat", "share", "hide", "night"]) $("#cards").append(makeButton(name, true));
-  for (const name of Object.keys(actions)) $("nav").append(makeButton(name, false));
+  groups.forEach(({title, items}, index) => {
+    const button = document.createElement("button");
+    button.dataset.group = index;
+    button.textContent = title;
+    button.onclick = () => showGroup(index);
+    $("#groups").append(button);
+    for (const name of items) $("#cards").append(makeButton(name, true));
+  });
+  for (const name of motions.order) $("nav").append(makeButton(name, false));
+  showGroup(0);
+  document.querySelectorAll("[data-filter]").forEach(button =>
+    button.onclick = () => filterLibrary(button.dataset.filter));
+  $("#previewSet").onclick = () => {
+    if (reel) choose("idle", companionActive());
+    else startReel(groups[groupIndex].items);
+    revealStage();
+  };
   if (openFile) {
     const link = $("#saveGif");
     link.target = "_blank";
@@ -300,13 +351,12 @@ function start() {
     link.querySelector("span").textContent = "打开 GIF";
     link.querySelector("use").setAttribute("href", "#open");
   }
-  $("#total").textContent = Object.keys(actions).length;
+  $("#total").textContent = motions.order.length;
   document.querySelectorAll("button").forEach(button => { button.disabled = false; });
   document.querySelectorAll("[data-act]").forEach(button => {
     button.onclick = () => {
       choose(button.dataset.act);
-      const area = stage.getBoundingClientRect();
-      if (area.top < 0 || area.bottom > innerHeight) stage.scrollIntoView({block: "nearest"});
+      revealStage();
     };
   });
   $("#friend").onclick = () => changeMode(false);

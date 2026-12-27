@@ -7,10 +7,29 @@ const assert = require("node:assert/strict");
 
 const root = resolve(__dirname, "..");
 const sequence = {idle: 6, rice: 6, atmosphere: 16, firecracker: 12, spin: 5, greeting: 4,
-  left: 8, right: 8, review: 6, look: 16, spill: 6, button: 6, pat: 6, share: 6, hide: 6, night: 6};
+  left: 8, right: 8, review: 6, look: 16, spill: 6, button: 6, pat: 6, share: 6, hide: 6, night: 6,
+  drum: 6, refill: 6, gulp: 6, tummy: 6, sneeze: 6, pearl: 6, crab: 6, surf: 6};
 
 async function checkViewer(page, single) {
+  for (const group of [1, 2, 0]) {
+    await page.click(`#groups [data-group="${group}"]`);
+    assert.equal(await page.locator("#cards button:visible").count(), 4);
+  }
   await page.click("#cinema");
+  assert.equal(await page.locator("nav").evaluate(el => el.scrollTop), 0);
+  for (const [filter, count] of [["recent", 8], ["pet", 10], ["extra", 14], ["all", 24]]) {
+    await page.click(`[data-filter="${filter}"]`);
+    assert.equal(await page.locator("nav button:visible").count(), count);
+    assert.equal(await page.locator("#total").textContent(), String(count));
+  }
+  async function firstPose(name) {
+    await page.evaluate(id => {
+      document.querySelector('nav [data-act="'+id+'"]').click();
+      document.getElementById("play").click();
+    }, name);
+    return page.locator("#character canvas").screenshot();
+  }
+  assert.ok(!(await firstPose("gulp")).equals(await firstPose("rice")));
   const report = await page.evaluate(() => {
     const el = id => document.getElementById(id);
     const data = {};
@@ -55,6 +74,7 @@ async function checkViewer(page, single) {
       assert.equal(await link.getAttribute("target"), "_blank");
     }
   }
+  await page.click('nav [data-act="night"]');
   if (!single) {
     const [popup] = await Promise.all([page.context().waitForEvent("page"), page.click("#saveGif")]);
     await popup.waitForLoadState();
@@ -127,6 +147,68 @@ async function interactions(page) {
   await scene("review");
   await run(2000);
   await scene("idle");
+  // Pausing, a new card or changing modes must invalidate every pending transition.
+  await pick("drum");
+  await run(980);
+  await cue("给她添饭");
+  await click("#respond");
+  await scene("refill");
+  await run(2320);
+  await scene("gulp");
+  await run(1600);
+  await scene("tummy");
+  await run(2500);
+  await scene("idle");
+  await pick("refill");
+  await run(1700);
+  await cue("开吃！");
+  await click("#character");
+  await scene("gulp");
+  await click("#character");
+  await scene("tummy");
+  await click("#previewSet");
+  await scene("idle");
+  await pick("drum");
+  await run(5200);
+  await scene("idle");
+  await click("#previewSet");
+  await scene("drum");
+  await run(1840);
+  await scene("refill");
+  await click("#rest");
+  await run(10000);
+  await scene("refill");
+  await click("#rest");
+  await run(2320);
+  await scene("gulp");
+  await run(4100);
+  await scene("idle");
+  await click("#previewSet");
+  await run(400);
+  await click("[data-group='1']");
+  await scene("idle");
+  await pick("pearl");
+  await run(1250);
+  await cue("收下珍珠");
+  await click("#respond");
+  await run(1200);
+  await scene("idle");
+  await pick("crab");
+  await run(960);
+  await cue("一起比耶");
+  await click("#character");
+  await run(1010);
+  await scene("idle");
+  await click("#previewSet");
+  for (const name of ["sneeze","crab","surf","pearl"]) {
+    await scene(name);
+    await click("#character");
+  }
+  await scene("idle");
+  await click("[data-group='2']");
+  await click("#previewSet");
+  await run(11600);
+  await scene("idle");
   await pick("share");
   await run(1100);
   await cue("接过饭团");
@@ -191,7 +273,7 @@ async function interactions(page) {
   });
   assert.equal(triggered, true);
   await run(24500);
-  assert.ok((await page.evaluate(() => window.acts)).some(k => ["rice","greeting","spin","review"].includes(k)));
+  assert.ok((await page.evaluate(() => window.acts)).some(k => ["rice","greeting","spin","review","crab","gulp","surf","sneeze","drum","pearl"].includes(k)));
 }
 
 async function run(browser, engine, file) {
@@ -208,7 +290,7 @@ async function run(browser, engine, file) {
     await layout(page);
     await checkViewer(page, single);
     await layout(page);
-    console.log(engine, file, "16 clips / 123 frames, GIF access and layouts OK");
+    console.log(engine, file, "24 clips / 171 frames, GIF access and layouts OK");
     await page.clock.install({time: new Date("2026-01-01T08:00:00Z")});
     await page.clock.pauseAt(new Date("2026-01-01T08:00:03Z"));
     await page.reload();
@@ -231,7 +313,7 @@ async function run(browser, engine, file) {
 }
 
 (async () => {
-  const standalone = "dist/大肥鱼-1.2.html";
+  const standalone = "dist/大肥鱼-1.3.html";
   if (!existsSync(resolve(root, standalone))) throw Error("先运行 python3 tools/build_player.py");
   for (const [name, engine] of Object.entries({chromium, webkit})) {
     const browser = await engine.launch({headless:true});

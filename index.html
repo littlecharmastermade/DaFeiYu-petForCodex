@@ -4,8 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f9ff">
-  <title>大肥鱼 1.2 · 小鲸放映室</title>
+  <title>大肥鱼 1.3 · 小鲸放映室</title>
   <link rel="stylesheet" href="player.css">
+  <script src="motions.js" defer></script>
   <script src="player.js" defer></script>
 </head>
 <body>
@@ -31,7 +32,7 @@
           <circle cx="20" cy="16" r="5.5" fill="#ffdb91"/>
           <path d="m32 10 1.5 4.5L38 16l-4.5 1.5L32 22l-1.5-4.5L26 16l4.5-1.5Z" fill="#f1ffff"/>
         </svg>
-        <h1>大肥鱼</h1><span class="version">1.2</span>
+        <h1>大肥鱼</h1><span class="version">1.3</span>
       </div>
       <div class="modes" role="group" aria-label="选择模式">
         <button id="friend" aria-pressed="true" disabled><svg><use href="#heart"/></svg>陪伴</button>
@@ -114,9 +115,13 @@
       <aside id="games" aria-label="陪伴互动">
         <div class="game-title">
           <h2>今天玩什么？</h2>
-          <label class="autoplay" title="空闲时偶尔吃饭、打招呼、转圈或抓尾巴">
+          <label class="autoplay" title="空闲时偶尔玩一段动作，关掉后只会安静待机">
             自己玩<input type="checkbox" id="auto" role="switch" disabled>
           </label>
+        </div>
+        <div class="selector">
+          <div class="pills" id="groups" role="group" aria-label="互动主题"></div>
+          <button id="previewSet" title="把这一组从头到尾播放一次，点大肥鱼跳到下一段" disabled>连播</button>
         </div>
         <div id="cards"></div>
         <div class="quick">
@@ -126,7 +131,15 @@
         </div>
       </aside>
       <aside id="library" hidden>
-        <h2>所有动作 <span id="total"></span></h2>
+        <div class="selector">
+          <h2>动作 <span id="total"></span></h2>
+          <div class="pills" id="filters" role="group" aria-label="筛选动作">
+            <button data-filter="all">全部</button>
+            <button data-filter="recent">新增</button>
+            <button data-filter="pet">桌宠</button>
+            <button data-filter="extra">彩蛋</button>
+          </div>
+        </div>
         <nav aria-label="选择单独播放的动作"></nav>
       </aside>
     </div>

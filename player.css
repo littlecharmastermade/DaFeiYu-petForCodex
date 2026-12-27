@@ -96,7 +96,7 @@ canvas { display: block; pointer-events: none; }
 #respond { border-radius: 22px; padding: 10px 24px; background: var(--blue); color: white; box-shadow: 0 5px 15px #33457629; }
 [data-scene=night] #respond { background: #e7eeff; color: #1b3561; }
 /* Interaction panel */
-aside { min-width: 0; display: flex; flex-direction: column; gap: 17px; }
+aside { min-width: 0; display: flex; flex-direction: column; gap: 13px; }
 .game-title, .autoplay { display: flex; align-items: center; }
 .game-title { justify-content: space-between; }
 .autoplay { font-size: 13px; font-weight: 550; color: #49628a; cursor: pointer; gap: 8px; min-height: 28px; }
@@ -117,9 +117,9 @@ aside { min-width: 0; display: flex; flex-direction: column; gap: 17px; }
   font-size: 16px; background: #e9f4ff; position: relative; box-shadow: inset 0 0 0 1px #41699009;
 }
 #cards canvas { width: auto; height: clamp(102px,10.4vw,134px); max-width: 94%; object-fit: contain; }
-#cards [data-act=share] { background: #fff1dd; color: #835028; }
-#cards [data-act=hide] { background: #def7f3; color: #235c67; }
-#cards [data-act=night] { background: #eeebff; color: #584789; }
+#cards [data-act=refill], #cards [data-act=crab], #cards [data-act=share] { background: #fff1dd; color: #835028; }
+#cards [data-act=gulp], #cards [data-act=surf], #cards [data-act=hide] { background: #def7f3; color: #235c67; }
+#cards [data-act=tummy], #cards [data-act=pearl], #cards [data-act=night] { background: #eeebff; color: #584789; }
 #cards button[aria-pressed=true], .quick button[aria-pressed=true] { box-shadow: inset 0 0 0 2px currentColor; }
 .quick { gap: 10px; }
 .quick button {
@@ -127,10 +127,39 @@ aside { min-width: 0; display: flex; flex-direction: column; gap: 17px; }
   color: #304d83; font-size: 14px; background: #f7faff;
 }
 .quick svg { color: #3f67bb; width: 20px; height: 20px; }
+/* Group controls */
+.selector, .pills { display: flex; align-items: center; gap: 10px; }
+.selector { justify-content: space-between; }
+.pills { background: #f0f4fb; gap: 2px; padding: 3px; border-radius: 13px; }
+.pills button, #previewSet {
+  min-height: 34px; font-size: 14px; line-height: 1.2;
+  border-radius: 10px; color: #4e6688; white-space: nowrap; padding: 0 11px;
+}
+.pills button[aria-pressed=true] { background: white; color: #204b9a; box-shadow: 0 2px 6px #3a52831e; }
+#groups { flex: 1; }
+#groups button { flex: 1; }
+#previewSet { min-width: 94px; min-height: 40px; background: #e6f2ff; color: #254f99; }
+#previewSet::before {
+  content: ""; width: 11px; height: 12px; background: currentColor;
+  clip-path: polygon(9% 0, 100% 50%, 9% 100%);
+}
+#previewSet[aria-pressed=true] { background: #3053ae; color: white; }
+#previewSet[aria-pressed=true]::before { width: 9px; height: 9px; border-radius: 2px; clip-path: none; }
+#stage[data-scene=surf] .foam, [data-scene=surf] .shore, [data-scene=surf] .shells,
+[data-scene=surf] #character::before { display: none; }
+[data-scene=surf] #hint { color: #1d3463; background: #ffffffde; border-radius: 30px; padding: 7px 15px; }
 /* Frame viewer */
 [data-mode=cinema] #character { height: 65%; bottom: 23%; }
 #library { gap: 13px; }
-nav { gap: 6px 8px; }
+nav {
+  gap: 6px 8px; overflow-y: auto; align-content: start; overscroll-behavior-y: contain;
+  padding: 2px 5px 3px 2px; scrollbar-color: #b6c9e6 #f5f8ff; scrollbar-width: thin;
+}
+nav button:focus-visible { outline-offset: -3px; }
+nav button { min-height: 49px; }
+@media (min-width: 761px) {
+  #library { height: 0; min-height: 100%; }
+}
 nav button { background: #f3f7fd; min-width: 0; justify-content: flex-start; gap: 6px; padding: 2px 8px; font-size: 14px; text-align: left; }
 nav canvas { width: 38px; height: 41px; object-fit: contain; }
 nav button[aria-pressed=true] { color: white; background: var(--blue); }
@@ -174,20 +203,24 @@ footer span:last-child { white-space: nowrap; }
   .quick button { font-size: 13px; gap: 4px; }
   nav button { padding: 0 6px; gap: 4px; font-size: 13px; }
   nav canvas { width: 32px; }
+  .pills button, #previewSet { padding: 0 9px; font-size: 13px; }
+  #previewSet { min-width: 80px; }
+  .selector { gap: 6px; }
+  #filters { gap: 0; }
   .badge { display: none; }
   .transport { gap: 2px; }
 }
 @media (min-width: 761px) {
   body { padding-block: clamp(10px,3vh,42px); }
   #stage { height: clamp(482px, min(46vw, 100svh - 246px), 560px); }
-  #cards canvas { height: clamp(104px, min(10.4vw, 100svh - 630px), 134px); }
+  #cards canvas { height: clamp(104px, min(10.4vw, 100svh - 666px), 134px); }
 }
 @media (min-width: 761px) and (max-height: 740px) {
   main { padding-block: 20px; }
   header { margin-bottom: 16px; }
   footer { margin-top: 14px; }
   #stage { height: clamp(454px, 100svh - 185px, 530px); }
-  #cards canvas { height: 98px; }
+  #cards canvas { height: 94px; }
 }
 @media (max-width: 760px) {
   body { padding: 10px; }
@@ -228,11 +261,17 @@ footer span:last-child { white-space: nowrap; }
   .transport button { width: 33px; height: 33px; }
   .transport label { margin-left: 2px; }
   #speed { width: 47px; font-size: 12px; }
-  nav { gap: 6px; }
+  nav { gap: 6px; max-height: 360px; flex: auto; }
+  .pills button, #previewSet { font-size: 13px; padding: 0 8px; }
+  .pills button { min-height: 30px; }
+  #previewSet { min-height: 36px; }
   nav button { min-height: 43px; }
 }
 @media (max-width: 370px) {
   main { padding: 10px; }
+  .pills button, #previewSet { font-size: 12px; padding: 0 6px; }
+  #previewSet { min-width: 72px; }
+  #library h2 { gap: 4px; }
   .modes svg, .quick svg { display: none; }
   nav button { font-size: 12px; padding: 0 4px; }
   nav canvas { width: 27px; }
