@@ -14,7 +14,9 @@ final class Pictures {
     init(_ catalog: Catalog, folder: URL) {
         base = folder.appendingPathComponent("frames", isDirectory: true)
         cache.countLimit = 24
-        cache.totalCostLimit = 14 * 1024 * 1024
+        // 24 RGBA frames at 384 × 416 need 14.625 MiB. Keep an entire
+        // group resident so replaying it doesn't evict the next frame.
+        cache.totalCostLimit = 16 * 1024 * 1024
     }
 
     func invalidate() { cache.removeAllObjects() }
