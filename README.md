@@ -3,13 +3,15 @@
 **可以直接请自己的 AI 安装。** 把下面这段话发给能操作你电脑的 AI 即可。
 
 ```text
-请帮我安装「大肥鱼」桌宠。优先使用我提供的本地版本，项目在 https://github.com/littlecharmastermade/DaFeiYu-petForCodex
+请帮我安装「大肥鱼」1.1 桌宠。优先使用我提供的本地版本。
+如果没有本地文件，请下载 https://github.com/littlecharmastermade/DaFeiYu-petForCodex/archive/refs/tags/v1.1.zip
+项目在 https://github.com/littlecharmastermade/DaFeiYu-petForCodex
 先确认我的客户端支持本地 v2 桌宠，阅读 README 和 LICENSE，再检查并运行 tools/install.py。
 保留我已有的桌宠和配置。安装后核对文件，帮我找到选择「大肥鱼」的入口。
 如果当前客户端不支持本地导入，请打开项目里的 index.html 给我预览。
 ```
 
-[版本记录](CHANGELOG.md) · [下载原版 1.0.0 ZIP](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/archive/refs/tags/v1.0.0.zip) · [手动安装](#手动安装) · [动作与触发](#动作与触发) · [致谢](#致谢) · [MITNC-1.1](LICENSE)
+**[下载大肥鱼 1.1 完整包（ZIP）](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/archive/refs/tags/v1.1.zip)** · [版本记录](CHANGELOG.md) · [手动安装](#手动安装) · [动作与触发](#动作与触发) · [致谢](#致谢) · [MITNC-1.1](LICENSE)
 
 蓝发、小短腿、黑皮鞋，还有一条藏不住的鲸尾。她用不锈钢盆吃白饭，偶尔也拿它当隔热盾。
 
@@ -28,7 +30,7 @@
 
 ## 先看看她
 
-在 GitHub 打开想要的分支或标签，点击 **Code → Download ZIP**。完整解压后，双击 **`index.html`**。浏览器会从本地加载动画，无需安装依赖或联网。可以单独选动作、暂停、逐帧查看、变速或循环。取消循环后，动作结束会回到待机。
+下载页首的 **1.1 完整包**，解压后双击 **`index.html`**。浏览器会从本地加载动画，无需安装依赖或联网。可以单独选动作、暂停、逐帧查看、变速或循环。取消循环后，动作结束会回到待机。
 
 | 哦鲸鲸…… | 四处看 |
 | :---: | :---: |
@@ -110,6 +112,8 @@ pets/
 
 ## 文件和开发
 
+`v1.1` 在 [v1.1.0 原始发布包](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/archive/refs/tags/v1.1.0.zip) 的基础上更新了下载说明，并补上了龙娘的致谢和配图。两个版本的桌宠与播放器完全相同。
+
 - [pet.json](pet.json) 描述本地桌宠。[spritesheet.png](spritesheet.png) 为带透明通道的 1536 × 2288 精灵图。
 - [assets/layout.json](assets/layout.json) 记录 8 列 × 11 行的布局。每格 192 × 208 像素，含 73 个动作帧、1 个中立姿势和 14 个空格。行列从 0 开始。
 - [player.js](player.js) 定义预览顺序和停顿。每一帧写作 `[图片编号, 行, 列, 毫秒]`。图片 0 为精灵图。1 至 3 为戴盆、落地和钢盆下落补帧，4 为两行六列的 [彩蛋图](assets/extras.png)，5 为 1.0 的闭眼过渡帧。1 至 5 仅用于离线预览。
@@ -133,6 +137,16 @@ python3 tools/test_install.py
 两张参考 GIF 的权利归原作者所有，本项目的 MITNC-1.1 许可不涵盖这两张动图。
 
 1.1 的彩蛋从「蓝色大肥鱼」社区收录的[白饭洒头上](https://xn--pssy23gqgbz2d718b.com/works/deepseek202610240014.html)和[顶盆按按钮](https://xn--pssy23gqgbz2d718b.com/works/deepseek202610210016.html)获得灵感。感谢表情包的创作者和整理者。
+
+<p align="center">
+  <a href="https://github.com/suhong11300/gpt-niang/blob/254cbd0afb267f9b755a0294185a1575909e9821/special/office.png">
+    <img src="docs/references/gpt-dragon.png" width="192" alt="白发的 GPT 龙娘正专心敲着紫色键盘">
+  </a>
+</p>
+
+**大肥鱼埋头吃白饭，GPT 龙娘埋头敲键盘。** 谢谢龙娘陪大肥鱼一帧帧调好小短腿的步子，又把十六个方向的视线都检查了一遍。龙娘辛苦啦！🐉
+
+龙娘表情图出自 [suhong11300 的《GPT娘 · 白龙》](https://github.com/suhong11300/gpt-niang/blob/254cbd0afb267f9b755a0294185a1575909e9821/special/office.png)，由该项目的贡献者创作。原图沿用 [MIT 许可](docs/references/gpt-dragon.LICENSE)，不适用本项目的 MITNC-1.1 许可。
 
 非常感谢DeepSeek 和可爱的蓝色大肥鱼！🐳
 

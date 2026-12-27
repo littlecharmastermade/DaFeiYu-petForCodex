@@ -2,6 +2,10 @@
 
 ## 1.1
 
+[下载 1.1 完整包](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/archive/refs/tags/v1.1.zip) · [下载 1.0 完整包](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/archive/refs/tags/v1.0.zip)
+
+`v1.1.0` 保留原始发布时的文件。`v1.1` 补充 GPT 龙娘的配图与致谢，更新下载说明，桌宠和播放器内容不变。
+
 - 待机时打个盹，歪歪头，再睁一只眼偷瞄。检查成果时，她发现有东西挠脸，转头一看，原来是自己的尾巴。
 - 两组动作各六帧。其余七种标准动作、十六向视线和中立姿势沿用 1.0。播放器里的炸盆、突入大气层也保留了原来的过渡帧。
 - 离线播放器新增两个独立彩蛋「白饭戴头上」和「别按红钮」。按下红钮时显示的「−1M Token」是玩笑，播放器全程离线。
