@@ -11,7 +11,7 @@
 如果当前客户端不支持本地导入，请打开项目里的 index.html 给我预览。
 ```
 
-**[下载大肥鱼 1.1 完整包（ZIP）](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/archive/refs/tags/v1.1.zip)** · [版本记录](CHANGELOG.md) · [手动安装](#手动安装) · [动作与触发](#动作与触发) · [致谢](#致谢) · [MITNC-1.1](LICENSE)
+**[下载大肥鱼 1.1 完整包（ZIP）](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/archive/refs/tags/v1.1.zip)** · [版本记录](CHANGELOG.md) · [手动安装](#手动安装) · [动作与触发](#动作与触发) · [致谢](#致谢) · [素材来源](#references) · [MITNC-1.1](LICENSE)
 
 蓝发、小短腿、黑皮鞋，还有一条藏不住的鲸尾。她用不锈钢盆吃白饭，偶尔也拿它当隔热盾。
 
@@ -149,6 +149,31 @@ python3 tools/test_install.py
 龙娘表情图出自 [suhong11300 的《GPT娘 · 白龙》](https://github.com/suhong11300/gpt-niang/blob/254cbd0afb267f9b755a0294185a1575909e9821/special/office.png)，由该项目的贡献者创作。原图沿用 [MIT 许可](docs/references/gpt-dragon.LICENSE)，不适用本项目的 MITNC-1.1 许可。
 
 非常感谢DeepSeek 和可爱的蓝色大肥鱼！🐳
+
+## References
+
+### 参考素材与出处
+
+| 素材 | 用途 | 来源与链接 |
+| --- | --- | --- |
+| 蓝发小鲸女仆设定图 | 蓝发、女仆裙、鲸尾和围裙上的小鲸鱼 | 项目作者提供，原画未附公开网址。可查看 [1.0 角色精灵图](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.0/spritesheet.png) |
+| 单兵突入大气层 | 参考顶盆翻滚的节奏和盆前的弓形激波 | [参考 GIF 存档](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/docs/references/reentry.gif)（25 帧，1 秒） |
+| 鞭炮炸盆 | 参考不锈钢盆的形状、炸飞后的停顿和落到头上的时机 | [参考 GIF 存档](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/docs/references/firecracker.gif)（80 帧，7.2 秒） |
+| 白饭戴头上 | 1.1 彩蛋的动作灵感 | 蓝色大肥鱼社区收录的[不小心把米饭洒在头上的小肥鱼](https://xn--pssy23gqgbz2d718b.com/works/deepseek202610240014.html) |
+| 别按红钮 | 1.1 彩蛋的钢盆头盔和红色按钮 | 蓝色大肥鱼社区收录的[头顶钢盆按下 −1M token 按钮的 DeepSeek 娘](https://xn--pssy23gqgbz2d718b.com/works/deepseek202610210016.html) |
+| GPT 龙娘敲键盘 | 致谢配图 | [suhong11300/gpt-niang 原图](https://github.com/suhong11300/gpt-niang/blob/254cbd0afb267f9b755a0294185a1575909e9821/special/office.png) · [上游 MIT 许可](https://github.com/suhong11300/gpt-niang/blob/254cbd0afb267f9b755a0294185a1575909e9821/LICENSE) · [仓库副本](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/docs/references/gpt-dragon.png) |
+
+两张参考 GIF 由项目作者提供，首发帖和原作者尚未核实。两张彩蛋参考图的链接指向社区收录页，页面均未标注原作者。
+
+### 项目制作的动画素材
+
+| 分类 | 文件与预览 |
+| --- | --- |
+| 桌宠动作 | [1.1 完整精灵图](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/spritesheet.png) · [帧布局](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/assets/layout.json) |
+| 日常动作 | [打盹偷瞄](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/previews/idle.gif)、[抓到自己的尾巴](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/previews/review.gif)、[四处看](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/previews/look.gif)、[哦鲸鲸……](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/previews/greeting.gif) |
+| 经典动作 | [吃白饭](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/previews/rice.gif)、[单兵突入大气层](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/previews/atmosphere.gif)、[鞭炮炸盆](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/previews/firecracker.gif)、[转圈圈甩尾巴](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/previews/spin.gif) |
+| 播放器彩蛋 | [彩蛋精灵图](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/assets/extras.png) · [白饭戴头上](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/previews/spill.gif)、[别按红钮](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/previews/button.gif) |
+| 播放器补帧 | [戴盆](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/assets/helmet.png)、[落地](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/assets/landing.png)、[钢盆下落](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/assets/falling.png)、[闭眼](https://github.com/littlecharmastermade/DaFeiYu-petForCodex/blob/v1.1/assets/blink.png) |
 
 ## 许可
 
